@@ -6,6 +6,12 @@
 /* Collapsible catalog, daily event list, and map gestures. */
 .grid{align-items:start}.stage{touch-action:none;overscroll-behavior:contain}.map{touch-action:none;user-select:none;-webkit-user-select:none}.map>img{pointer-events:none;-webkit-user-drag:none}.stage:active{cursor:grabbing}
 details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:650;border-radius:5px}details>summary::-webkit-details-marker{display:none}details>summary::before{content:'▶';font-size:11px;flex:none;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}details>summary:focus-visible{outline:2px solid #157b75;outline-offset:4px}.catalog-content{padding-top:12px}.catalog-count{margin-left:auto;font-weight:400}.event-day{margin-top:18px}.event-day>h3{font-size:16px;background:#edf5f5;padding:9px 12px;border-radius:6px;margin:0}.event-list{margin:0;padding:0 0 0 25px}.event-list>li{padding-left:5px;border-bottom:1px solid #dbe4e9}.event-list>li::marker{color:#557985;font-weight:650}.event{border:0;padding:12px 4px;align-items:start}.event h4{font-size:15px;margin:0}.event .bar{margin:0}.event-photos{margin-top:8px}.event-photos>summary{font-size:13px;color:#157b75}.event-photos .photos{padding-top:10px}.event-photos figure{margin:0;width:110px}.event-photos img{width:110px;height:84px}.event-photos figcaption{font-size:12px;color:#647b88;white-space:pre-wrap;overflow-wrap:anywhere}.export-note{margin-top:7px}.records{clear:both}@media(max-width:850px){.event{grid-template-columns:1fr}.event-list{padding-left:22px}.event .bar button{font-size:13px;padding:6px 8px}.stage{min-height:300px}}
+/* Keep map zoom inside a fixed viewport, including the mobile grid track. */
+.grid>.panel,.grid>aside{min-width:0;max-width:100%}
+.stage{width:100%;max-width:100%;min-width:0;contain:inline-size;scrollbar-gutter:stable}
+.map{max-width:none}
+#plus,#minus,#fit{touch-action:manipulation}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><div><h1>施工進度紀錄</h1><small>樓層圖面 · 現場事件 · 照片反查</small></div><div class="grow"></div><button id="exportAll">匯出完整專案 JSON（含常用項目）</button><label class="file">合併匯入專案<input id="importAll" type="file" accept=".json"></label></header>
 <main><div class="bar"><label class="file">新增樓層圖面<input id="planFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><select id="floor" aria-label="選擇樓層"></select><button id="rename">樓層命名</button><span class="muted" id="storage">正在開啟離線資料…</span></div>
